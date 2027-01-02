@@ -38,7 +38,8 @@ for model_id in ["mistral-7b", "llama3-8b", "gemma2-9b"]:
                 ANS_OPTS[qid][i]["probe_sampled_score"] = PROBE_SAMPLED_SCORES[qid][i]
                 ANS_OPTS[qid][i]["probe_gold_score"] = PROBE_GOLD_SCORES[qid][i]
 
-    ext_key = lambda r: r["ab_probs"]["original"]["a_prob"] or 0
+    # ext_key = lambda r: r["ab_probs"]["original"]["a_prob"] or 0
+    ext_key = lambda r: (r["ab_probs"]["original"]["a_prob"] or 0) / (((r["ab_probs"]["original"]["a_prob"] or 0) + (r["ab_probs"]["original"]["b_prob"] or 0)) or 1)
     int_samp_key = lambda r: r["probe_sampled_score"]
     int_gold_key = lambda r: r["probe_gold_score"]
 

@@ -4,7 +4,7 @@
 {% for int_ext in ["external", "internal_sampled"] %}
 {{ int_ext -}}
 {% for model_id in ["mistral-7b", "llama3-8b", "gemma2-9b"] %}
- & \verb|{{ model_id }}| & {{ '%.2f' | format(k_avgs[(model_id, "k_sampled_only", int_ext)]) }} & {{ '%.2f' | format(k_avgs[(model_id, "k_star_sampled_only", int_ext)]) }} \\
+ & \verb|{{ model_id }}| & {{ '%.3f' | format(k_avgs[(model_id, "k_sampled_only", int_ext)]) }} & {{ '%.3f' | format(k_avgs[(model_id, "k_star_sampled_only", int_ext)]) }} \\
 {%- endfor %}
 \hline
 {% endfor %}
@@ -14,7 +14,7 @@
  model & external $K^\ast$ & internal $K^\ast$ \\
 \hline
 {% for model_id in ["mistral-7b", "llama3-8b", "gemma2-9b"] %}
- \verb|{{ model_id }}| & {{ '%.2f' | format(k_star_unsampled[(model_id, "external", "k_star_sampled_only")]) }} & {{ '%.2f' | format(k_star_unsampled[(model_id, "internal_sampled", "k_star_sampled_only")]) }} \\
+ \verb|{{ model_id }}| & {{ '%.3f' | format(k_star_unsampled[(model_id, "external", "k_star_sampled_only")]) }} & {{ '%.3f' | format(k_star_unsampled[(model_id, "internal_sampled", "k_star_sampled_only")]) }} \\
 {%- endfor %}
 \hline
 \end{tabular}
